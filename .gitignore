@@ -1,5 +1,6 @@
 # macOS
 .DS_Store
+._*
 
 # Python
 __pycache__/
@@ -7,12 +8,17 @@ __pycache__/
 .venv/
 venv/
 
-# Environment
+# Environment variables and secrets
 .env
 .env.*
 
-# Logs
+# Log files
 *.log
+logs/
+airflow/logs/
 
-# Generated data
+# Generated ETL data
+data/
+
+# Output files
 output/
