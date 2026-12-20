@@ -99,7 +99,19 @@ Docker 기반으로 실행 환경을 구성하고 AWS EC2에 배포했으며, �
 - IAM Role: EC2에서 Boto3를 통한 S3 접근 권한 관리
 - Security: Airflow Webserver 외부 직접 접근 제한 및 SSH 터널링 적용
 
-## 5. Project Structure
+## 5. Troubleshooting
+
+프로젝트 구현 과정에서 발생한 주요 문제와 해결 내용입니다.
+
+| Issue | Cause | Solution |
+|---|---|---|
+| Airflow에서 AWS 인증 실패 | EC2 IAM Role이 아닌 로컬 환경에서 실행 | EC2 IAM Role 기반 인증 적용 |
+| SQLAlchemy 연결 오류 | Airflow 환경의 SQLAlchemy 버전과 DB Driver 차이 | PostgreSQL Driver 설정 분리 |
+| EC2에서 JSON 파일 저장 실패 | Airflow 컨테이너의 파일 쓰기 권한 부족 | 데이터 디렉터리 권한 조정 |
+| PostgreSQL 테이블 없음 | EC2 신규 DB에 테이블 미생성 | CREATE TABLE IF NOT EXISTS 적용 |
+| Airflow Webserver 메모리 부족 | EC2 메모리 부족으로 Gunicorn 프로세스 종료 | Swap 메모리 구성 |
+
+## 6. Project Structure
 
 ```text
 aws-airflow-etl-pipeline/
@@ -122,23 +134,23 @@ aws-airflow-etl-pipeline/
 └── README.md
 ```
 
-## 6. Execution Results
+## 7. Execution Results
 
 AWS EC2 환경에서 Airflow DAG를 실행하여 데이터 수집부터 PostgreSQL 적재까지 전체 ETL 파이프라인의 정상 동작을 확인했습니다.
 
-### 6.1 Airflow DAG
+### 7.1 Airflow DAG
 
 `weather_etl_dag` 등록 및 스케줄링 구성
 
 <img width="1412" height="487" alt="weather_etl_airflow_dag" src="https://github.com/user-attachments/assets/51e5c9ce-0b38-4a8b-bb64-fb828f0ba556" />
 
-### 6.2 ETL Execution Logs
+### 7.2 ETL Execution Logs
 
 IAM Role 인증, S3 업로드, 데이터 변환 및 검증, PostgreSQL 적재 완료
 
 <img width="1068" height="402" alt="weather_etl_airflow_logs" src="https://github.com/user-attachments/assets/c883f58a-2032-4c40-8af4-1ac9bc873307" />
 
-### 6.3 PostgreSQL Data
+### 7.3 PostgreSQL Data
 
 최종적으로 PostgreSQL `weather_data` 테이블에 24건의 데이터가 적재된 것을 확인했습니다.
 
