@@ -124,28 +124,23 @@ aws-airflow-etl-pipeline/
 
 ## 6. Execution Results
 
-AWS EC2 환경에서 Airflow DAG를 실행하여 전체 ETL 프로세스가 정상적으로 수행되는 것을 확인했습니다.
+AWS EC2 환경에서 Airflow DAG를 실행하여 데이터 수집부터 PostgreSQL 적재까지 전체 ETL 파이프라인의 정상 동작을 확인했습니다.
 
-**ETL Execution Logs**
+### 6.1 Airflow DAG
 
-```text
-S3 업로드 완료!
-Extract 완료!
-Transform 완료!
-데이터 이상 없음!
-Load 완료!
-전체 ETL 파이프라인 실행 완료!
-```
+`weather_etl_dag` 등록 및 스케줄링 구성
 
-**Validation Results**
+<img width="1412" height="487" alt="weather_etl_airflow_dag" src="https://github.com/user-attachments/assets/51e5c9ce-0b38-4a8b-bb64-fb828f0ba556" />
 
-| 검증 항목 | 결과 |
-|---|---|
-| API 데이터 수집 | 성공 |
-| JSON 원본 데이터 저장 | 성공 |
-| AWS S3 업로드 | 성공 |
-| 데이터 변환 및 품질 검증 | 성공 |
-| PostgreSQL 적재 | 성공 |
-| Airflow DAG 실행 | 성공 |
+### 6.2 ETL Execution Logs
 
-PostgreSQL `weather_data` 테이블에 총 24건의 데이터가 적재된 것을 확인했습니다.
+IAM Role 인증, S3 업로드, 데이터 변환 및 검증, PostgreSQL 적재 완료
+
+<img width="1068" height="402" alt="weather_etl_airflow_logs" src="https://github.com/user-attachments/assets/c883f58a-2032-4c40-8af4-1ac9bc873307" />
+
+### 6.3 PostgreSQL Data
+
+최종적으로 PostgreSQL `weather_data` 테이블에 24건의 데이터가 적재된 것을 확인했습니다.
+
+<img width="437" height="387" alt="weather_etl_data" src="https://github.com/user-attachments/assets/0df428bb-22b0-4c23-82b7-d7f9063c55bf" />
+
