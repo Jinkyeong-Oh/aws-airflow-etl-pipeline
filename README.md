@@ -105,6 +105,7 @@ Docker 기반으로 실행 환경을 구성하고 AWS EC2에 배포했으며, �
 aws-airflow-etl-pipeline/
 │
 ├── airflow/
+│   └── logs/
 │   └── plugins/
 ├── dags/
 │   └── weather_etl_dag.py
