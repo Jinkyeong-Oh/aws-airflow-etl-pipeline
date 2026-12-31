@@ -105,7 +105,6 @@ Docker 기반으로 실행 환경을 구성하고 AWS EC2에 배포했으며, �
 
 | Issue | Cause | Solution |
 |---|---|---|
-| Airflow에서 AWS 인증 실패 | EC2 IAM Role이 아닌 로컬 환경에서 실행 | EC2 IAM Role 기반 인증 적용 |
 | SQLAlchemy 연결 오류 | Airflow 환경의 SQLAlchemy 버전과 DB Driver 차이 | PostgreSQL Driver 설정 분리 |
 | EC2에서 JSON 파일 저장 실패 | Airflow 컨테이너의 파일 쓰기 권한 부족 | 데이터 디렉터리 권한 조정 |
 | PostgreSQL 테이블 없음 | EC2 신규 DB에 테이블 미생성 | CREATE TABLE IF NOT EXISTS 적용 |
